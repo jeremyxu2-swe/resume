@@ -1018,7 +1018,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #C99A45;outline-offset:3p
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
 <a href="#experience" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #E8ECF0; color: #0E1217; text-decoration: none; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: .08em; font-weight: 500">VIEW EXPERIENCE</a>
 <a href="#contact" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); color: #E8ECF0; text-decoration: none; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: .08em">GET IN TOUCH</a>
-<a href="https://jeremyxu2-swe.github.io/resume/Jeremy_Xu_Resume.pdf" download="Jeremy_Xu_Resume.pdf" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); color: #E8ECF0; text-decoration: none; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: .08em"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"></path><path d="M6 11l6 6 6-6"></path><path d="M5 20h14"></path></svg>RÉSUMÉ (PDF)</a>
+<a href="Jeremy_Xu_Resume.pdf" download="Jeremy_Xu_Resume.pdf" data-pdf-download style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); color: #E8ECF0; text-decoration: none; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: .08em"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"></path><path d="M6 11l6 6 6-6"></path><path d="M5 20h14"></path></svg>RÉSUMÉ (PDF)</a>
 </div>
 </section>
 
@@ -1130,7 +1130,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #C99A45;outline-offset:3p
 <div class="crules">
 <a class="tb" href="mailto:jeremyxu24@gmail.com"><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .12em; color: #C99A45">EMAIL</span><span style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span style="font-family: Fraunces, Georgia, serif; font-size: 18px">jeremyxu24@gmail.com</span><span class="tb-ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></span></span></a>
 <a class="tb" href="https://www.linkedin.com/in/jeremyemxu"><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .12em; color: #C99A45">LINKEDIN</span><span style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span style="font-family: Fraunces, Georgia, serif; font-size: 18px">Connect on LinkedIn</span><span class="tb-ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></span></span></a>
-<a class="tb" href="https://jeremyxu2-swe.github.io/resume/Jeremy_Xu_Resume.pdf" download="Jeremy_Xu_Resume.pdf"><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .12em; color: #C99A45">RÉSUMÉ</span><span style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span style="font-family: Fraunces, Georgia, serif; font-size: 18px">Download PDF</span><span class="tb-ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M6 13l6 6 6-6"></path></svg></span></span></a>
+<a class="tb" href="Jeremy_Xu_Resume.pdf" download="Jeremy_Xu_Resume.pdf" data-pdf-download><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .12em; color: #C99A45">RÉSUMÉ</span><span style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span style="font-family: Fraunces, Georgia, serif; font-size: 18px">Download PDF</span><span class="tb-ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M6 13l6 6 6-6"></path></svg></span></span></a>
 </div>
 </section>
 
@@ -1146,6 +1146,32 @@ try {
     document.querySelectorAll('svg').forEach(function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
   }
 } catch (e) {}
+
+// Force the résumé PDF to save to the device instead of opening in a viewer tab.
+// GitHub Pages can't send a Content-Disposition header, so fetch the file as a
+// blob and download it from a same-origin object URL. Falls back to the plain link.
+document.querySelectorAll('a[data-pdf-download]').forEach(function (a) {
+  a.addEventListener('click', function (ev) {
+    if (!window.fetch || !window.URL || !URL.createObjectURL) return;
+    ev.preventDefault();
+    var name = a.getAttribute('download') || 'Jeremy_Xu_Resume.pdf';
+    fetch(a.href, { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
+      .then(function (blob) {
+        var file = new Blob([blob], { type: 'application/octet-stream' });
+        var url = URL.createObjectURL(file);
+        var tmp = document.createElement('a');
+        tmp.href = url;
+        tmp.download = name;
+        tmp.style.display = 'none';
+        document.body.appendChild(tmp);
+        tmp.click();
+        document.body.removeChild(tmp);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+      })
+      .catch(function () { window.location.href = a.href; });
+  });
+});
 </script>
 </body>
 </html>
